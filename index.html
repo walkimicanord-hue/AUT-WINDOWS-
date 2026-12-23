@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101a32">
+  <link rel="manifest" href="manifest.webmanifest">\n  <meta name="mobile-web-app-capable" content="yes">\n  <meta name="apple-mobile-web-app-capable" content="yes">\n  <link rel="icon" href="icons/icon-192.png">
+  <title>AUT WINDOWS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="lock" class="screen lock-screen">
+    <div class="glass lock-card">
+      <div class="brand-mark">AUT</div>
+      <p class="eyebrow">ANDROID EDITION</p>
+      <h1>Bienvenido</h1>
+      <p class="muted">Crea una contraseña para este dispositivo.</p>
+      <form id="setupForm">
+        <label for="newPassword">Crear contraseña</label>
+        <input id="newPassword" type="password" minlength="4" autocomplete="new-password" required placeholder="Mínimo 4 caracteres">
+        <button class="primary" type="submit">Crear contraseña</button>
+      </form>
+      <form id="loginForm" hidden>
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" autocomplete="current-password" required placeholder="Escribe tu contraseña">
+        <button class="primary" type="submit">Desbloquear</button>
+      </form>
+      <p id="lockMessage" class="message" aria-live="polite"></p>
+      <p class="tiny">Prototipo local: la contraseña se guarda como hash en este navegador.</p>
+    </div>
+  </main>
+
+  <main id="desktop" class="screen desktop" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="brand-dot">A</span> AUT WINDOWS</div>
+      <div class="top-status"><span>● En línea</span><span id="clock">--:--</span></div>
+    </header>
+
+    <section class="desktop-area">
+      <div class="desktop-icons">
+        <button class="desktop-icon" data-app="files"><span>📁</span>Archivos</button>
+        <button class="desktop-icon" data-app="browser"><span>🌐</span>Chrome</button>
+        <button class="desktop-icon" data-app="store"><span>🛍️</span>AUT Store</button>
+        <button class="desktop-icon" data-app="games"><span>🎮</span>Juegos</button>
+        <button class="desktop-icon" data-app="settings"><span>⚙️</span>Ajustes</button>
+      </div>
+      <section id="window" class="app-window glass" hidden aria-live="polite">
+        <div class="window-head">
+          <strong id="windowTitle">Aplicación</strong>
+          <button id="closeWindow" class="window-close" aria-label="Cerrar ventana">×</button>
+        </div>
+        <div id="windowBody" class="window-body"></div>
+      </section>
+      <div id="cursor" class="virtual-cursor" aria-hidden="true">➤</div>
+    </section>
+
+    <footer class="taskbar">
+      <button id="startButton" class="start-button" aria-label="Abrir menú Inicio">⊞</button>
+      <span class="task-label">AUT WINDOWS</span>
+      <button id="logoutButton" class="logout-button">Bloquear</button>
+    </footer>
+    <nav id="startMenu" class="start-menu glass" hidden>
+      <h2>Inicio</h2>
+      <p class="muted">Tus aplicaciones</p>
+      <div class="start-grid">
+        <button data-app="files">📁 Archivos</button>
+        <button data-app="browser">🌐 Chrome</button>
+        <button data-app="store">🛍️ AUT Store</button>
+        <button data-app="games">🎮 AUT Games</button>
+        <button data-app="settings">⚙️ Ajustes</button>
+        <button data-app="calculator">🧮 Calculadora</button>
+        <button data-app="paint">🎨 Paint</button>
+      </div>
+    </nav>
+  </main>
+
+  <script src="app.js"></script>\n  <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "AUT WINDOWS",
+  "short_name": "AUT",
+  "description": "Escritorio experimental de AUT WINDOWS para Android",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a1429",
+  "theme_color": "#101a32",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
